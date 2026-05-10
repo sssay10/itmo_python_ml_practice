@@ -1,0 +1,13 @@
+.venv/
+streamlit_app/.venv/
+.env
+data/grafana/
+data/prometheus/
+data/pg_data/
+.ipynb_checkpoints/
+.pytest_cache/
+__pycache__/
+.DS_Store
+.cursorignore
+PROJECT_DESCRIPTION.MD
+

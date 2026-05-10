@@ -1,0 +1,12 @@
+[project]
+name = "wine-ml-streamlit"
+version = "0.1.0"
+description = "Streamlit dashboard for Wine ML API"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.40.0",
+    "httpx>=0.27.0",
+]
+
+[tool.uv]
+package = false

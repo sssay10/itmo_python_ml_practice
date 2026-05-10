@@ -1,0 +1,81 @@
+[project]
+name = "wine-ml-practice"
+version = "0.1.0"
+requires-python = ">=3.11"
+# Runtime deps live in dependency-groups below (backend / alembic).
+# Streamlit UI lives in ``streamlit_app/`` with its own pyproject.toml + uv.lock.
+dependencies = []
+
+[dependency-groups]
+backend = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.10.0",
+    "email-validator>=2.0.0",
+    "pydantic-settings>=2.6.0",
+    "sqlalchemy>=2.0.36",
+    "psycopg[binary]>=3.2.0",
+    "pyjwt>=2.9.0",
+    "bcrypt>=4.2.0",
+    "celery[redis]>=5.4.0",
+    "redis>=5.2.0",
+    "prometheus-fastapi-instrumentator>=7.0.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+    "joblib>=1.4.0",
+]
+alembic = [
+    "alembic>=1.14.0",
+    "sqlalchemy>=2.0.36",
+    "psycopg[binary]>=3.2.0",
+]
+dev = [
+    "httpx>=0.27.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+]
+notebooks = [
+    "jupyterlab>=4.2.0",
+    "ipykernel>=6.29.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+    "matplotlib>=3.9.0",
+    "joblib>=1.4.0",
+]
+
+[tool.uv]
+package = false
+# Default install: API + migrations. Add ``--group dev`` for tests.
+# Streamlit: ``streamlit_app/``. Notebooks: ``uv sync --group notebooks``.
+default-groups = ["backend", "alembic"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["backend"]
+asyncio_mode = "auto"
+markers = [
+    "integration: tests that require PostgreSQL + migrated DB",
+]
+addopts = [
+    "--import-mode=importlib",
+    "--cov=app",
+    "--cov=workers",
+    "--cov-report=term-missing:skip-covered",
+    "--cov-fail-under=70",
+]
+
+[tool.coverage.run]
+branch = true
+source_pkgs = ["app", "workers"]
+omit = [
+    "*/db/models/*",
+    "*/__init__.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+]
+skip_covered = true
